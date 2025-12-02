@@ -1,0 +1,13 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+}
+
+<h1>Bienvenido</h1>
+
+<p>
+    <!-- Enlace al formulario para crear un usuario -->
+    <a asp-controller="Usuarios" asp-action="CrearUsuario" class="btn btn-primary">Crear Usuario</a>
+
+    <!-- Enlace al listado de usuarios -->
+    <a asp-controller="Usuarios" asp-action="ListadoUsuarios" class="btn btn-secondary" style="margin-left:10px;">Ver Listado</a>
+</p>

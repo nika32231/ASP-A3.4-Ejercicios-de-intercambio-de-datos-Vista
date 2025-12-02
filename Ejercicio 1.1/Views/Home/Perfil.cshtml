@@ -1,0 +1,15 @@
+﻿@model Ejercicio_1._1.Models.PerfilViewModel
+
+<h2>Perfil de usuario</h2>
+
+<p><strong>Nombre:</strong> @Model.Nombre</p>
+<p><strong>Email:</strong> @Model.Email</p>
+
+@if (Model.EsAdmin)
+{
+    <p style="color:green;"><strong>¡Eres administrador!</strong></p>
+}
+else
+{
+    <p>No tienes privilegios de administrador.</p>
+}

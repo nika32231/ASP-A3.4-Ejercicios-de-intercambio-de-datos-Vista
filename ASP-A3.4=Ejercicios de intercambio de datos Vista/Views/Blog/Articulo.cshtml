@@ -1,0 +1,10 @@
+﻿@{
+    Layout = "_Layout";
+}
+<h1>Artículo</h1>
+<p>@ViewBag.Mensaje</p>
+
+<p>
+    <!-- enlace de ejemplo que envía ID por ruta -->
+    <a asp-controller="Blog" asp-action="Articulo" asp-route-id="5">Leer Artículo 5</a>
+</p>

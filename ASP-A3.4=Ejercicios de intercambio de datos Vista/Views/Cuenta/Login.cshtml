@@ -1,0 +1,31 @@
+﻿@model MiMvcApp.Models.LoginModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = "_Layout";
+}
+<h1>Iniciar sesión</h1>
+
+<form asp-action="Login" asp-controller="Cuenta" method="post">
+    <div>
+        <label asp-for="Usuario"></label>
+        <input asp-for="Usuario" />
+    </div>
+    <div>
+        <label asp-for="Contrasena"></label>
+        <input asp-for="Contrasena" type="password" />
+    </div>
+    <button type="submit">Entrar</button>
+</form>
+
+@if (!ViewData.ModelState.IsValid || ViewData.ModelState.ErrorCount > 0)
+{
+    <div style="color:red;">
+        @foreach (var m in ViewData.ModelState.Values)
+        {
+            foreach (var e in m.Errors)
+            {
+                <div>@e.ErrorMessage</div>
+            }
+        }
+    </div>
+}

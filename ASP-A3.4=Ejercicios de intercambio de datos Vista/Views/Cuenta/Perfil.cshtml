@@ -1,0 +1,19 @@
+﻿@model MiMvcApp.Models.PerfilViewModel
+@{
+    Layout = "_Layout";
+}
+<h1>@ViewBag.TituloPagina</h1>
+
+<div>
+    <p><strong>Nombre:</strong> @Model.Nombre</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+
+    @if (Model.EsAdmin)
+    {
+        <p style="color:darkgreen;"><strong>Nota:</strong> Usuario con privilegios de administrador.</p>
+    }
+</div>
+
+<footer>
+    <small>Fecha actual: @((string)ViewData["FechaActual"])</small>
+</footer>

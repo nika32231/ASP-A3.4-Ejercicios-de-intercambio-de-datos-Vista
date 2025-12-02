@@ -1,0 +1,25 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = "_Layout";
+}
+<h1>Listado de Usuarios</h1>
+
+@if (TempData["MensajeExito"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["MensajeExito"]
+    </div>
+}
+
+<!-- formulario simple para crear usuario y probar TempData -->
+<form asp-action="CrearUsuario" asp-controller="Usuarios" method="post">
+    <div>
+        <label for="Nombre">Nombre</label>
+        <input name="Nombre" />
+    </div>
+    <div>
+        <label for="Email">Email</label>
+        <input name="Email" />
+    </div>
+    <button type="submit">Crear usuario (simulado)</button>
+</form>

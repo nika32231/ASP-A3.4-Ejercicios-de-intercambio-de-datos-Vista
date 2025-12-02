@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Ejercicio_3._1.Models.UsuarioModel>
+
+@{
+    ViewData["Title"] = "Listado de Usuarios";
+    var mensaje = TempData["MensajeExito"] as string;
+}
+
+<h2>Listado de Usuarios</h2>
+
+@if (!string.IsNullOrEmpty(mensaje))
+{
+    <div class="alert alert-success" role="alert">
+        @mensaje
+    </div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.Nombre</td>
+                    <td>@u.Email</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No hay usuarios aún.</p>
+}
+
+<p>
+    <a asp-controller="Usuarios" asp-action="CrearUsuario" class="btn btn-secondary">Crear nuevo usuario</a>
+</p>
